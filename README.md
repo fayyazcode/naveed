@@ -34,7 +34,7 @@ Each service has a dedicated URL, original explanatory content, scope, process, 
 
 Hero artwork is tailored to the page: a Three.js book for publishing; animated outreach for marketing; markup for editing; narration waves for audio; age-specific visual accents for children’s services; brushwork for illustration; a KDP listing for Amazon support; a manuscript for writing; connected crafts for About; an envelope for Contact; and editorial sheets for the journal. GSAP animations include pause controls and respect reduced-motion preferences. The publishing scene loads separately from the other page artwork.
 
-The Contact page includes a required-fields check, service and project-stage selection, project brief, optional timing, and consent. Changes to the brief clear any prepared email link so a stale inquiry is not sent. No physical address, phone number, fabricated staff profiles or guaranteed response times are asserted.
+The Contact page includes a required-fields check, service and project-stage selection, project brief, optional timing, and consent. Changes to the brief clear any prepared email link so a stale inquiry is not sent. Contact details include jaykf1@gmail.com and +1 (416) 301-6094; no physical address, fabricated staff profiles or guaranteed response times are asserted.
 
 ## Deploy to GoDaddy Node.js
 
