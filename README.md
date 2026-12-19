@@ -22,7 +22,7 @@ Service cards expand, concept covers open in an accessible preview, FAQs use nat
 
 ## Contact flow
 
-The inquiry form validates required fields, then prepares a link to the visitor’s email app with a prefilled message to `hello@storyprintagency.com`, the address supplied in the original project. It does not store inquiries or claim they were sent. Verify ownership of this address before production. A backend email/CRM integration is needed for direct website submission.
+The inquiry form validates required fields, then prepares a link to the visitor’s email app with a prefilled message to `jaykf1@gmail.com`. It does not store inquiries or claim they were sent. A backend email/CRM integration is needed for direct website submission.
 
 Concept covers are explicitly labeled as concepts, not client work. No sales figures, testimonials, or client results are asserted. Content is adapted from the uploaded project; access to the requested reference website was blocked by the environment network policy.
 

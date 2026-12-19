@@ -582,8 +582,11 @@ function Home() {
                 <br />
                 Tell us what you have in mind — let’s take it from there.
               </p>
-              <a className="contact-email" href="mailto:hello@storyprintagency.com">
-                hello@storyprintagency.com <ArrowUpRight size={20} />
+              <a className="contact-email" href="mailto:jaykf1@gmail.com">
+                jaykf1@gmail.com <ArrowUpRight size={20} />
+              </a>
+              <a className="contact-phone" href="tel:+14163016094">
+                +1 (416) 301-6094 <ArrowUpRight size={18} />
               </a>
             </div>
             <form
@@ -592,7 +595,7 @@ function Home() {
                 e.preventDefault();
                 const data = new FormData(e.currentTarget);
                 const body = `Hello StoryPrint Agency,\n\nMy name is ${data.get("name")}.\nEmail: ${data.get("email")}\nI'm interested in: ${data.get("service")}\n\n${data.get("message")}`;
-                const emailLink = `mailto:hello@storyprintagency.com?subject=${encodeURIComponent("Let’s talk about my book")}&body=${encodeURIComponent(body)}`;
+                const emailLink = `mailto:jaykf1@gmail.com?subject=${encodeURIComponent("Let’s talk about my book")}&body=${encodeURIComponent(body)}`;
                 setEmailReady(emailLink);
               }}
             >

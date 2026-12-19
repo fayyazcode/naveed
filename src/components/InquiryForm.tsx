@@ -12,7 +12,7 @@ export function InquiryForm({ defaultService = "" }: { defaultService?: string }
         const data = new FormData(e.currentTarget);
         const body = `Hello StoryPrint Agency,\n\nMy name is ${String(data.get("name")).trim()}.\nEmail: ${data.get("email")}\nInterested in: ${data.get("service")}\nProject stage: ${data.get("stage")}\n\n${String(data.get("message")).trim()}\n\nPreferred timing: ${data.get("timing") || "To be discussed"}`;
         setDraft(
-          `mailto:hello@storyprintagency.com?subject=${encodeURIComponent("My next chapter — " + data.get("service"))}&body=${encodeURIComponent(body)}`,
+          `mailto:jaykf1@gmail.com?subject=${encodeURIComponent("My next chapter — " + data.get("service"))}&body=${encodeURIComponent(body)}`,
         );
       }}
     >
@@ -107,7 +107,7 @@ export function InquiryForm({ defaultService = "" }: { defaultService?: string }
       )}
       <p className="form-note">
         Required fields are marked *. This form prepares an email; it does not submit or store your
-        details. If you don’t use an email app, write directly to hello@storyprintagency.com.
+        details. If you don’t use an email app, write directly to jaykf1@gmail.com.
       </p>
     </form>
   );

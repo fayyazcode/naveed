@@ -7,6 +7,7 @@ import {
   BookOpen,
   PenLine,
   Mail,
+  Phone,
   ShieldCheck,
   Users,
   Compass,
@@ -417,8 +418,11 @@ export function ContactPage({ service = "" }: { service?: string }) {
             <Mail size={28} strokeWidth={1.3} />
             <span className="eyebrow">WRITE TO US</span>
             <h3>We’re a hello away.</h3>
-            <a href="mailto:hello@storyprintagency.com">
-              hello@storyprintagency.com <ArrowUpRight size={15} />
+            <a href="mailto:jaykf1@gmail.com">
+              jaykf1@gmail.com <ArrowUpRight size={15} />
+            </a>
+            <a className="contact-phone" href="tel:+14163016094">
+              <Phone size={15} /> +1 (416) 301-6094
             </a>
             <p>
               Email works for first questions, project briefs and manuscripts you’d like to discuss.
@@ -469,7 +473,7 @@ export function ContactPage({ service = "" }: { service?: string }) {
                   confidentiality are agreed separately before work begins.
                 </p>
               </div>
-              <a className="text-link" href="mailto:hello@storyprintagency.com">
+              <a className="text-link" href="mailto:jaykf1@gmail.com">
                 Prefer to write directly? <ArrowUpRight size={16} />
               </a>
             </div>
@@ -503,7 +507,7 @@ export function ContactPage({ service = "" }: { service?: string }) {
                 ],
                 [
                   "Does this form send my message automatically?",
-                  "No. The form prepares a message for your email app. Review and send it there, or email hello@storyprintagency.com directly. Nothing is submitted to a server by this form.",
+                  "No. The form prepares a message for your email app. Review and send it there, or email jaykf1@gmail.com directly. Nothing is submitted to a server by this form.",
                 ],
               ]}
             />

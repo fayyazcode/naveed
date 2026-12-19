@@ -4,9 +4,8 @@ import { X, Send, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-// Placeholder contact number — replace with the agency's real number.
-export const CONTACT_PHONE_DISPLAY = "+1 (555) 012-3456";
-export const CONTACT_PHONE_LINK = "+15550123456";
+export const CONTACT_PHONE_DISPLAY = "+1 (416) 301-6094";
+export const CONTACT_PHONE_LINK = "+14163016094";
 
 type Message = { from: "bot" | "user"; text: string };
 
