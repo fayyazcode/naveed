@@ -1,23 +1,73 @@
-import { useState } from "react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Check } from "lucide-react";
 import { servicePages } from "@/content/services";
+import { sendInquiry } from "@/lib/send-inquiry";
+
+type SubmissionStatus = "idle" | "sending" | "sent" | "error";
+
 export function InquiryForm({ defaultService = "" }: { defaultService?: string }) {
-  const [draft, setDraft] = useState("");
+  const [status, setStatus] = useState<SubmissionStatus>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    setStatus("sending");
+    setErrorMessage("");
+
+    try {
+      const result = await sendInquiry({
+        data: {
+          name: String(formData.get("name") ?? ""),
+          email: String(formData.get("email") ?? ""),
+          service: String(formData.get("service") ?? ""),
+          stage: String(formData.get("stage") ?? ""),
+          message: String(formData.get("message") ?? ""),
+          timing: String(formData.get("timing") ?? ""),
+          website: String(formData.get("website") ?? ""),
+        },
+      });
+
+      if (result.success) {
+        setStatus("sent");
+        form.reset();
+        return;
+      }
+
+      setErrorMessage(
+        result.reason === "not_configured"
+          ? "Email notifications are not configured yet. Please email jaykf1@gmail.com directly."
+          : "We couldn’t send your inquiry. Please try again or email jaykf1@gmail.com directly.",
+      );
+      setStatus("error");
+    } catch {
+      setErrorMessage(
+        "We couldn’t send your inquiry. Please check your details and try again, or email jaykf1@gmail.com directly.",
+      );
+      setStatus("error");
+    }
+  }
+
   return (
     <form
       className="inquiry-form full-inquiry"
-      onChange={() => setDraft("")}
-      onSubmit={(e) => {
-        e.preventDefault();
-        const data = new FormData(e.currentTarget);
-        const body = `Hello StoryPrint Agency,\n\nMy name is ${String(data.get("name")).trim()}.\nEmail: ${data.get("email")}\nInterested in: ${data.get("service")}\nProject stage: ${data.get("stage")}\n\n${String(data.get("message")).trim()}\n\nPreferred timing: ${data.get("timing") || "To be discussed"}`;
-        setDraft(
-          `mailto:jaykf1@gmail.com?subject=${encodeURIComponent("My next chapter — " + data.get("service"))}&body=${encodeURIComponent(body)}`,
-        );
+      onChange={() => {
+        if (status !== "sending") {
+          setStatus("idle");
+          setErrorMessage("");
+        }
       }}
+      onSubmit={handleSubmit}
     >
       <span className="eyebrow">A LITTLE ABOUT YOU. A LOT OF POSSIBILITY.</span>
       <h3>Let’s hear your story.</h3>
+      <div className="sr-only" aria-hidden="true">
+        <label>
+          Leave this field empty
+          <input name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
       <div className="form-row">
         <label>
           Your name <span aria-hidden="true">*</span>
@@ -91,23 +141,24 @@ export function InquiryForm({ defaultService = "" }: { defaultService?: string }
           I agree to share these details by email so StoryPrint Agency can respond to my inquiry.
         </span>
       </label>
-      <button type="submit" className="button">
-        Prepare my inquiry <ArrowUpRight size={18} />
+      <button type="submit" className="button" disabled={status === "sending"}>
+        {status === "sending" ? "Sending your inquiry…" : "Send my inquiry"}
       </button>
-      {draft && (
+      {status === "sent" && (
         <div className="prepared-inquiry">
           <p role="status">
-            <Check size={16} /> Your message is ready. Send it from your email app to complete your
-            inquiry.
+            <Check size={16} /> Thanks — your inquiry was sent to our team.
           </p>
-          <a className="email-send-link" href={draft}>
-            Open email app to send <ArrowUpRight size={17} />
-          </a>
         </div>
       )}
+      {status === "error" && (
+        <p className="form-note form-error" role="alert">
+          {errorMessage}
+        </p>
+      )}
       <p className="form-note">
-        Required fields are marked *. This form prepares an email; it does not submit or store your
-        details. If you don’t use an email app, write directly to jaykf1@gmail.com.
+        Required fields are marked *. Your inquiry will be emailed to jaykf1@gmail.com; we don’t
+        store form submissions.
       </p>
     </form>
   );

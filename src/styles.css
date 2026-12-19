@@ -1787,16 +1787,6 @@ footer {
 .book-bg-2 .book-jacket {
   background-size: 100% 100%;
 }
-.email-send-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12px;
-  padding: 16px 0;
-  color: #af4528;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 /* Shared pages — the same editorial world, one chapter at a time. */
 .skip-link {
   position: fixed;
@@ -2449,6 +2439,9 @@ footer {
 }
 .prepared-inquiry svg {
   flex-shrink: 0;
+}
+.inquiry-form .form-note.form-error {
+  color: #a63e2b;
 }
 .journal-grid {
   display: grid;

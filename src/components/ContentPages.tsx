@@ -507,7 +507,7 @@ export function ContactPage({ service = "" }: { service?: string }) {
                 ],
                 [
                   "Does this form send my message automatically?",
-                  "No. The form prepares a message for your email app. Review and send it there, or email jaykf1@gmail.com directly. Nothing is submitted to a server by this form.",
+                  "Yes. The form sends your message directly to our team. If email delivery is unavailable, it will show you our email address so you can contact us directly.",
                 ],
               ]}
             />

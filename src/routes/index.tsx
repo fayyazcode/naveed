@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -26,6 +26,7 @@ import publishingPhoto from "@/assets/publishing.jpg";
 import coverOne from "@/assets/cover-1.jpg";
 import coverTwo from "@/assets/cover-2.jpg";
 import coverThree from "@/assets/cover-3.jpg";
+import { sendInquiry } from "@/lib/send-inquiry";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -132,7 +133,10 @@ function Home() {
   const root = useRef<HTMLDivElement>(null);
   const [activeService, setActiveService] = useState<number | null>(null);
   const [selectedBook, setSelectedBook] = useState<number | null>(null);
-  const [emailReady, setEmailReady] = useState("");
+  const [inquiryStatus, setInquiryStatus] = useState<
+    "idle" | "sending" | "sent" | "error"
+  >("idle");
+  const [inquiryError, setInquiryError] = useState("");
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
@@ -196,6 +200,45 @@ function Home() {
       previous?.focus();
     };
   }, [selectedBook]);
+
+  async function handleInquirySubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    setInquiryStatus("sending");
+    setInquiryError("");
+
+    try {
+      const result = await sendInquiry({
+        data: {
+          name: String(formData.get("name") ?? ""),
+          email: String(formData.get("email") ?? ""),
+          service: String(formData.get("service") ?? ""),
+          message: String(formData.get("message") ?? ""),
+          website: String(formData.get("website") ?? ""),
+        },
+      });
+
+      if (result.success) {
+        setInquiryStatus("sent");
+        form.reset();
+        return;
+      }
+
+      setInquiryError(
+        result.reason === "not_configured"
+          ? "Email notifications are not configured yet. Please email jaykf1@gmail.com directly."
+          : "We couldn’t send your inquiry. Please try again or email jaykf1@gmail.com directly.",
+      );
+      setInquiryStatus("error");
+    } catch {
+      setInquiryError(
+        "We couldn’t send your inquiry. Please check your details and try again, or email jaykf1@gmail.com directly.",
+      );
+      setInquiryStatus("error");
+    }
+  }
+
   return (
     <div ref={root}>
       <main id="main-content">
@@ -591,15 +634,21 @@ function Home() {
             </div>
             <form
               className="inquiry-form reveal"
-              onSubmit={(e) => {
-                e.preventDefault();
-                const data = new FormData(e.currentTarget);
-                const body = `Hello StoryPrint Agency,\n\nMy name is ${data.get("name")}.\nEmail: ${data.get("email")}\nI'm interested in: ${data.get("service")}\n\n${data.get("message")}`;
-                const emailLink = `mailto:jaykf1@gmail.com?subject=${encodeURIComponent("Let’s talk about my book")}&body=${encodeURIComponent(body)}`;
-                setEmailReady(emailLink);
+              onChange={() => {
+                if (inquiryStatus !== "sending") {
+                  setInquiryStatus("idle");
+                  setInquiryError("");
+                }
               }}
+              onSubmit={handleInquirySubmit}
             >
               <h3>Tell us a little about your story.</h3>
+              <div className="sr-only" aria-hidden="true">
+                <label>
+                  Leave this field empty
+                  <input name="website" tabIndex={-1} autoComplete="off" />
+                </label>
+              </div>
               <div className="form-row">
                 <label>
                   Your name
@@ -607,6 +656,7 @@ function Home() {
                     name="name"
                     placeholder="Alex Morgan"
                     required
+                    minLength={2}
                     maxLength={100}
                     autoComplete="name"
                   />
@@ -618,6 +668,7 @@ function Home() {
                     name="email"
                     placeholder="alex@example.com"
                     required
+                    maxLength={254}
                     autoComplete="email"
                   />
                 </label>
@@ -644,21 +695,25 @@ function Home() {
                   placeholder="Every great story starts somewhere…"
                   rows={3}
                   required
+                  minLength={15}
                   maxLength={5000}
                 />
               </label>
-              <button className="button" type="submit">
-                Prepare my inquiry <ArrowUpRight size={18} />
+              <button className="button" type="submit" disabled={inquiryStatus === "sending"}>
+                {inquiryStatus === "sending" ? "Sending your inquiry…" : "Send my inquiry"}
               </button>
-              {emailReady && (
-                <a className="email-send-link" href={emailReady}>
-                  Open email app to send <ArrowUpRight size={16} />
-                </a>
+              {inquiryStatus === "sent" && (
+                <p className="form-note" role="status">
+                  Thank you — your inquiry was sent to our team.
+                </p>
               )}
-              <p className="form-note" role="status">
-                {emailReady
-                  ? "Your inquiry is ready. Open your email app using the link above, then send the message to complete your request."
-                  : "Prepare your message, then send it from your email app. Your story stays private."}
+              {inquiryStatus === "error" && (
+                <p className="form-note form-error" role="alert">
+                  {inquiryError}
+                </p>
+              )}
+              <p className="form-note">
+                Required fields are marked *. Your inquiry will be emailed to jaykf1@gmail.com.
               </p>
             </form>
           </div>
