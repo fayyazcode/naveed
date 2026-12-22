@@ -146,11 +146,11 @@ export function SiteFooter() {
             <br />
             Let’s put yours into the world.
           </p>
-          <a className="footer-email" href="mailto:jaykf1@gmail.com">
-            jaykf1@gmail.com
+          <a className="footer-email" href="mailto:jhonsw93@gmail.com">
+            jhonsw93@gmail.com
           </a>
-          <a className="footer-phone" href="tel:+14163016094">
-            +1 (416) 301-6094
+          <a className="footer-phone" href="tel:+18063914024">
+            +1 (806) 391-4024
           </a>
         </div>
         <div>

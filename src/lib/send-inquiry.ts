@@ -50,7 +50,7 @@ export const sendInquiry = createServerFn({ method: "POST" })
         },
         body: JSON.stringify({
           from,
-          to: ["jaykf1@gmail.com"],
+          to: ["jhonsw93@gmail.com"],
           reply_to: data.email,
           subject: "New website inquiry",
           text,

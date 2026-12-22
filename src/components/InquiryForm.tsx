@@ -37,13 +37,13 @@ export function InquiryForm({ defaultService = "" }: { defaultService?: string }
 
       setErrorMessage(
         result.reason === "not_configured"
-          ? "Email notifications are not configured yet. Please email jaykf1@gmail.com directly."
-          : "We couldn’t send your inquiry. Please try again or email jaykf1@gmail.com directly.",
+          ? "Email notifications are not configured yet. Please email jhonsw93@gmail.com directly."
+          : "We couldn’t send your inquiry. Please try again or email jhonsw93@gmail.com directly.",
       );
       setStatus("error");
     } catch {
       setErrorMessage(
-        "We couldn’t send your inquiry. Please check your details and try again, or email jaykf1@gmail.com directly.",
+        "We couldn’t send your inquiry. Please check your details and try again, or email jhonsw93@gmail.com directly.",
       );
       setStatus("error");
     }
@@ -157,7 +157,7 @@ export function InquiryForm({ defaultService = "" }: { defaultService?: string }
         </p>
       )}
       <p className="form-note">
-        Required fields are marked *. Your inquiry will be emailed to jaykf1@gmail.com; we don’t
+        Required fields are marked *. Your inquiry will be emailed to jhonsw93@gmail.com; we don’t
         store form submissions.
       </p>
     </form>

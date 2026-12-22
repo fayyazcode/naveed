@@ -22,7 +22,7 @@ Service cards expand, concept covers open in an accessible preview, FAQs use nat
 
 ## Contact flow
 
-The home and Contact page inquiry forms send validated submissions to `jaykf1@gmail.com` through Resend. Configure `RESEND_API_KEY` and `RESEND_FROM_EMAIL` in the GoDaddy Node.js app environment; the sender address must be verified in Resend. Use `.env.example` for local setup, and never commit real credentials. Submissions are not stored by the website.
+The home and Contact page inquiry forms send validated submissions to `jhonsw93@gmail.com` through Resend. Configure `RESEND_API_KEY` and `RESEND_FROM_EMAIL` in the GoDaddy Node.js app environment; the sender address must be verified in Resend. Use `.env.example` for local setup, and never commit real credentials. Submissions are not stored by the website.
 
 Concept covers are explicitly labeled as concepts, not client work. No sales figures, testimonials, or client results are asserted. Content is adapted from the uploaded project; access to the requested reference website was blocked by the environment network policy.
 
@@ -34,7 +34,7 @@ Each service has a dedicated URL, original explanatory content, scope, process, 
 
 Hero artwork is tailored to the page: a Three.js book for publishing; animated outreach for marketing; markup for editing; narration waves for audio; age-specific visual accents for children’s services; brushwork for illustration; a KDP listing for Amazon support; a manuscript for writing; connected crafts for About; an envelope for Contact; and editorial sheets for the journal. GSAP animations include pause controls and respect reduced-motion preferences. The publishing scene loads separately from the other page artwork.
 
-The Contact page includes a required-fields check, service and project-stage selection, project brief, optional timing, and consent. Contact details include jaykf1@gmail.com and +1 (416) 301-6094; no physical address, fabricated staff profiles or guaranteed response times are asserted.
+The Contact page includes a required-fields check, service and project-stage selection, project brief, optional timing, and consent. Contact details include jhonsw93@gmail.com and +1 (806) 391-4024; no physical address, fabricated staff profiles or guaranteed response times are asserted.
 
 ## Deploy to GoDaddy Node.js
 

@@ -227,13 +227,13 @@ function Home() {
 
       setInquiryError(
         result.reason === "not_configured"
-          ? "Email notifications are not configured yet. Please email jaykf1@gmail.com directly."
-          : "We couldn’t send your inquiry. Please try again or email jaykf1@gmail.com directly.",
+          ? "Email notifications are not configured yet. Please email jhonsw93@gmail.com directly."
+          : "We couldn’t send your inquiry. Please try again or email jhonsw93@gmail.com directly.",
       );
       setInquiryStatus("error");
     } catch {
       setInquiryError(
-        "We couldn’t send your inquiry. Please check your details and try again, or email jaykf1@gmail.com directly.",
+        "We couldn’t send your inquiry. Please check your details and try again, or email jhonsw93@gmail.com directly.",
       );
       setInquiryStatus("error");
     }
@@ -625,11 +625,11 @@ function Home() {
                 <br />
                 Tell us what you have in mind — let’s take it from there.
               </p>
-              <a className="contact-email" href="mailto:jaykf1@gmail.com">
-                jaykf1@gmail.com <ArrowUpRight size={20} />
+              <a className="contact-email" href="mailto:jhonsw93@gmail.com">
+                jhonsw93@gmail.com <ArrowUpRight size={20} />
               </a>
-              <a className="contact-phone" href="tel:+14163016094">
-                +1 (416) 301-6094 <ArrowUpRight size={18} />
+              <a className="contact-phone" href="tel:+18063914024">
+                +1 (806) 391-4024 <ArrowUpRight size={18} />
               </a>
             </div>
             <form
@@ -713,7 +713,7 @@ function Home() {
                 </p>
               )}
               <p className="form-note">
-                Required fields are marked *. Your inquiry will be emailed to jaykf1@gmail.com.
+                Required fields are marked *. Your inquiry will be emailed to jhonsw93@gmail.com.
               </p>
             </form>
           </div>

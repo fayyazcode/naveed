@@ -4,8 +4,8 @@ import { X, Send, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-export const CONTACT_PHONE_DISPLAY = "+1 (416) 301-6094";
-export const CONTACT_PHONE_LINK = "+14163016094";
+export const CONTACT_PHONE_DISPLAY = "+1 (806) 391-4024";
+export const CONTACT_PHONE_LINK = "+18063914024";
 
 type Message = { from: "bot" | "user"; text: string };
 
